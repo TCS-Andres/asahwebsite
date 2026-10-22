@@ -25,7 +25,7 @@ import { siteConfig } from "@/lib/site";
 const credentials = [
   {
     lead: "Laser-Certified Dentist",
-    rest: " specializing in airway-focused dentistry.",
+    rest: " dedicated to airway-focused dentistry.",
   },
   {
     lead: "D.ABDSM",
@@ -122,8 +122,8 @@ export default function AboutPage() {
                 Dr. Kacie Culotta&rsquo;s journey into airway and sleep health
                 began with her own family&rsquo;s needs, sparking a lifelong
                 passion for helping others achieve better breathing and restful
-                sleep. With over a decade of experience as a family dentist,
-                lactation counselor, and myofunctional specialist, Dr. Culotta
+                sleep. With over a decade of experience as a family dentist and
+                lactation counselor focused on myofunctional health, Dr. Culotta
                 takes a holistic approach to patient care.
               </p>
               <p className="text-body text-ink">

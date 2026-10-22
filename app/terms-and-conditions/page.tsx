@@ -26,7 +26,7 @@ const body = `Welcome to Austin Sleep & Airway Health. These Terms and Condition
 
 ## 1. About Austin Sleep & Airway Health
 
-Austin Sleep & Airway Health is a specialized dental practice located in Austin, Texas, focused on airway health and sleep-related breathing disorders. The Practice is led by Dr. Kacie M. Culotta, a licensed dentist. The Practice provides dental sleep medicine services, including but not limited to oral appliance therapy, CBCT airway imaging, CO2 laser oral tie releases, myofunctional therapy collaboration, soft palate tightening, airway-focused dentistry, and TMJ Botox/neurotoxin treatments. The Practice does not provide general dentistry services such as routine cleanings, fillings, or restorative dental work.
+Austin Sleep & Airway Health is a dedicated dental practice located in Austin, Texas, focused on airway health and sleep-related breathing disorders. The Practice is led by Dr. Kacie M. Culotta, a licensed dentist. The Practice provides dental sleep medicine services, including but not limited to oral appliance therapy, CBCT airway imaging, CO2 laser oral tie releases, myofunctional therapy collaboration, soft palate tightening, airway-focused dentistry, and TMJ Botox/neurotoxin treatments. The Practice does not provide general dentistry services such as routine cleanings, fillings, or restorative dental work.
 
 ## 2. Eligibility
 
