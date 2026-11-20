@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { submitToWeb3Forms, WEB3FORMS_CONTACT_KEY } from "@/lib/web3forms";
+import { trackEvent } from "@/lib/track";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -70,6 +71,7 @@ export function ContactForm() {
     }
 
     if (ok) {
+      trackEvent("contact_request");
       setStatus("success");
       form.reset();
     } else {

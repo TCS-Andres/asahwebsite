@@ -4,6 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { isTrackingAllowed } from "@/lib/analytics-config";
+import { eventForHref, trackEvent } from "@/lib/track";
 
 /*
   Client analytics for Austin Sleep & Airway Health, HIPAA safe by construction.
@@ -76,6 +77,20 @@ export function Analytics() {
       window.fbq("track", "PageView");
     }
   }, [pathname, allowed]);
+
+  // One delegated listener covers every schedule link and phone link on the
+  // site. trackEvent re-checks the current route, so nothing fires on the quiz.
+  useEffect(() => {
+    if (!GA4_ID) return;
+    function onClick(e: MouseEvent) {
+      const link = (e.target as Element | null)?.closest?.("a[href]");
+      if (!link) return;
+      const event = eventForHref(link.getAttribute("href") ?? "");
+      if (event) trackEvent(event);
+    }
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
 
   // Physically prevent any tracker from mounting on excluded routes. Returning
   // null means next/script never injects gtag.js or the Meta base code here, so
