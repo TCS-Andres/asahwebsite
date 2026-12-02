@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { submitToWeb3Forms, WEB3FORMS_CONTACT_KEY } from "@/lib/web3forms";
 import { trackEvent } from "@/lib/track";
+import { visitSourceFields } from "@/lib/visit-source";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -65,6 +66,7 @@ export function ScheduleForm() {
         reason,
         form: "Schedule request",
         replyto: email,
+        ...visitSourceFields(),
       },
     );
 

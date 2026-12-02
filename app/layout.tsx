@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/analytics/Analytics";
+import { VisitSourceRecorder } from "@/components/analytics/VisitSourceRecorder";
 
 /*
   Headline font: Super Clarendon, self hosted, exposed as --font-clarendon.
@@ -109,6 +110,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <Analytics />
+        <VisitSourceRecorder />
       </body>
     </html>
   );
