@@ -7,6 +7,7 @@ import { Hero } from "@/components/home/Hero";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { OurServices } from "@/components/home/OurServices";
 import { RootCauses } from "@/components/home/RootCauses";
+import { PatientGuides } from "@/components/home/PatientGuides";
 import { MeetDoctor } from "@/components/home/MeetDoctor";
 import { Credentials } from "@/components/home/Credentials";
 import { GoogleReviews } from "@/components/home/GoogleReviews";
@@ -34,6 +35,7 @@ export default function Home() {
       <WhyChooseUs />
       <OurServices />
       <RootCauses />
+      <PatientGuides />
       <MeetDoctor />
       <Credentials />
       <GoogleReviews />
