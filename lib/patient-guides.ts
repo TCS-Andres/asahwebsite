@@ -98,7 +98,7 @@ export const guides: PatientGuide[] = [
     title: "Oral Appliance Care",
     description:
       "For patients with an oral sleep appliance: how to clean it, what to avoid, and your morning jaw and neck routine.",
-    format: "2-sided card",
+    format: "Printable card",
     topic: "Habits & Home Care",
     href: "/guides/oral-appliance-care-card.pdf",
     image: "/images/guides/oral-appliance-care-card.webp",
