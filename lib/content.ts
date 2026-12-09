@@ -1,5 +1,5 @@
 /*
-  Content model for the seven service pages.
+  Content model for the service pages.
   Service copy lives in MDX files under content/services/ as YAML frontmatter
   plus a plain markdown body. This module validates that frontmatter with Zod
   and exposes typed loaders the routes use at build time.
@@ -19,6 +19,14 @@ export const serviceFaqSchema = z.object({
   drafted: z.boolean(),
 });
 
+/* An image for one body section. Optional per service: when a service lists
+   sectionImages, row n uses entry n, so a page can reuse existing site
+   images instead of needing its own generated set. */
+export const serviceSectionImageSchema = z.object({
+  src: z.string(),
+  alt: z.string(),
+});
+
 /* Frontmatter contract shared by every service MDX file. */
 export const serviceFrontmatterSchema = z.object({
   title: z.string(),
@@ -33,8 +41,10 @@ export const serviceFrontmatterSchema = z.object({
   imageAlt: z.string(),
   faqs: z.array(serviceFaqSchema),
   relatedServices: z.array(z.string()),
+  sectionImages: z.array(serviceSectionImageSchema).optional(),
 });
 
+export type ServiceSectionImage = z.infer<typeof serviceSectionImageSchema>;
 export type ServiceFaq = z.infer<typeof serviceFaqSchema>;
 export type ServiceFrontmatter = z.infer<typeof serviceFrontmatterSchema>;
 
@@ -102,7 +112,7 @@ function readService(fileName: string): Service {
   return { ...frontmatter, body: parsed.content.trim() };
 }
 
-/* Every service, ordered by the frontmatter "order" field, 1 through 7. */
+/* Every service, ordered by the frontmatter "order" field, starting at 1. */
 export function getAllServices(): Service[] {
   const files = fs
     .readdirSync(servicesDirectory)

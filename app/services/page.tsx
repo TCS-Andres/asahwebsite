@@ -15,7 +15,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Our Services",
   description:
-    "Explore airway and sleep services at Austin Sleep and Airway Health in Austin, TX, from CBCT screenings to oral appliances and myofunctional collaboration.",
+    "Explore sleep apnea, snoring, and airway services at Austin Sleep and Airway Health in Austin, TX, from oral appliance therapy to kids' airway care and CBCT screenings.",
   path: "/services/",
 });
 
@@ -58,15 +58,18 @@ export default function ServicesIndexPage() {
       <Section background="white">
         <Container>
           {/*
-            Bento grid: a top row of three wider cards, then a bottom row of
-            four narrower cards, on a 12 column track. Matches the homepage
-            Our Services layout so the two read as one system.
+            Bento grid on a 12 column track that repeats in groups of seven:
+            a row of three wider cards, then a row of four narrower cards. With
+            ten services that reads 3, 4, 3. Matches the homepage Our Services
+            layout so the two read as one system.
           */}
           <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
             {services.map((service, index) => (
               <li
                 key={service.slug}
-                className={index < 3 ? "lg:col-span-4" : "lg:col-span-3"}
+                className={
+                  index % 7 < 3 ? "lg:col-span-4" : "lg:col-span-3"
+                }
               >
                 <Reveal delayMs={(index % 4) * 70}>
                   <ServiceCard

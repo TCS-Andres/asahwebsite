@@ -50,6 +50,24 @@ export const BLOG_CTAS: Record<string, BlogCta> = {
     heading: "Jaw, face, or head pain that keeps coming back?",
     body: "Our educational craniofacial pain and TMJ screening helps you organize your symptoms before an evaluation.",
   },
+  "sleep-apnea": {
+    href: "/services/sleep-apnea-treatment/",
+    label: "Explore Sleep Apnea Treatment",
+    heading: "Options beyond the diagnosis",
+    body: "See how CPAP, oral appliance therapy, and airway care fit together, and how we coordinate with your sleep physician.",
+  },
+  snoring: {
+    href: "/services/snoring-treatment/",
+    label: "Explore Snoring Treatment",
+    heading: "Quieter nights start with the right question",
+    body: "Learn how we sort out what is behind the snoring before talking about appliances, laser treatment, or a sleep test.",
+  },
+  "kids-airway": {
+    href: "/services/kids-airway-early-expansion/",
+    label: "Explore Kids' Airway Care",
+    heading: "Room to grow, room to breathe",
+    body: "See how a gentle airway and growth evaluation helps you understand your child's palate, breathing, and sleep.",
+  },
   "sleep-appliances": {
     href: "/services/sleep-appliances/",
     label: "Explore Oral Appliance Therapy",

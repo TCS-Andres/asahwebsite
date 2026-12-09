@@ -4,7 +4,7 @@ import remarkGfm from "remark-gfm";
 import { Container } from "./Container";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
-import type { ServiceSection } from "@/lib/content";
+import type { ServiceSection, ServiceSectionImage } from "@/lib/content";
 
 /*
   A small set of line icons cycled across the body sections. They are quiet
@@ -53,21 +53,32 @@ function SectionIcon({ index }: { index: number }) {
 export interface ServiceSectionsProps {
   slug: string;
   sections: ServiceSection[];
+  /* Optional per row images from the service frontmatter. A row without an
+     entry falls back to the generated image path below. */
+  images?: ServiceSectionImage[];
 }
 
 /*
   Renders the service body as alternating image and text rows, a ping pong
   layout. The image side and the background swap each row so the page reads
   with rhythm instead of one long column of text. Each row leads with a small
-  section icon. Images live at /images/generated/{slug}-{n}.jpg.
+  section icon. Row images come from the service's sectionImages when it lists
+  them, otherwise from /images/generated/{slug}-{n}.jpg.
 */
-export function ServiceSections({ slug, sections }: ServiceSectionsProps) {
+export function ServiceSections({
+  slug,
+  sections,
+  images,
+}: ServiceSectionsProps) {
   return (
     <>
       {sections.map((section, index) => {
         const flip = index % 2 === 1;
         const background = index % 2 === 0 ? "cream" : "white";
-        const imageSrc = `/images/generated/${slug}-${index + 1}.jpg`;
+        const custom = images?.[index];
+        const imageSrc =
+          custom?.src ?? `/images/generated/${slug}-${index + 1}.jpg`;
+        const imageAlt = custom?.alt ?? section.heading;
 
         return (
           <Section key={section.heading} background={background}>
@@ -92,7 +103,7 @@ export function ServiceSections({ slug, sections }: ServiceSectionsProps) {
                   <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-soft-lg">
                     <Image
                       src={imageSrc}
-                      alt={section.heading}
+                      alt={imageAlt}
                       fill
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       sizes="(min-width: 1024px) 50vw, 100vw"

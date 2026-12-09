@@ -7,11 +7,10 @@ import { Sunburst } from "@/components/Sunburst";
 import { getAllServices } from "@/lib/content";
 
 /*
-  Our Services: the section intro plus the seven services as image first
-  color reveal cards, mirroring the services index structure: a featured
-  full width lead card, then the remaining six in pairs. The content layer
+  Our Services: the section intro plus every service as image first color
+  reveal cards, mirroring the services index structure. The content layer
   returns services in the homepage order (the frontmatter order field), and
-  each card carries its 01 to 07 corner number, so the numbered concept of
+  each card carries its two digit corner number, so the numbered concept of
   the original list survives inside the card treatment.
 */
 export function OurServices() {
@@ -42,16 +41,17 @@ export function OurServices() {
         </div>
 
         {/*
-          Bento grid on desktop: a top row of three wider cards, then a bottom
-          row of four narrower cards, on a 12 column track (3 x col-span-4,
-          then 4 x col-span-3). It keeps the section short and reads as columns
-          rather than one large hero over stacked pairs.
+          Bento grid on desktop, on a 12 column track that repeats in groups
+          of seven: a row of three wider cards (col-span-4), then a row of four
+          narrower cards (col-span-3). With ten services that reads 3, 4, 3.
+          It keeps the section compact and reads as columns rather than one
+          large hero over stacked pairs.
         */}
         <ol className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12">
           {services.map((service, index) => (
             <li
               key={service.slug}
-              className={index < 3 ? "lg:col-span-4" : "lg:col-span-3"}
+              className={index % 7 < 3 ? "lg:col-span-4" : "lg:col-span-3"}
             >
               <Reveal delayMs={(index % 4) * 70}>
                 <ServiceCard

@@ -146,7 +146,11 @@ export default async function ServicePage({
         </Section>
       )}
 
-      <ServiceSections slug={service.slug} sections={sections} />
+      <ServiceSections
+        slug={service.slug}
+        sections={sections}
+        images={service.sectionImages}
+      />
 
       <TakeTheFirstStep />
 
