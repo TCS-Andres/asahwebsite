@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { EyebrowHeading } from "@/components/EyebrowHeading";
-import { Section } from "@/components/Section";
-import { Sunburst } from "@/components/Sunburst";
+import { Section, type SectionBackground } from "@/components/Section";
 import { QuizCTA } from "@/components/QuizCTA";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedServices } from "@/components/RelatedServices";
-import { ServiceSections } from "@/components/ServiceSections";
-import { TakeTheFirstStep } from "@/components/home/TakeTheFirstStep";
+import { ServiceFAQ } from "@/components/ServiceFAQ";
+import { ServiceFirstStep } from "@/components/ServiceFirstStep";
+import { ServiceHero } from "@/components/ServiceHero";
+import { ServiceIntro } from "@/components/ServiceIntro";
+import {
+  ServiceSections,
+  assignSectionBackgrounds,
+} from "@/components/ServiceSections";
 import { JsonLd } from "@/components/JsonLd";
 import {
   getAllServices,
   getServiceBySlug,
   parseServiceBody,
 } from "@/lib/content";
-import { siteConfig } from "@/lib/site";
+import { buildSectionModel } from "@/lib/service-layout";
 import { buildMetadata } from "@/lib/seo";
 import {
   serviceSchema,
@@ -48,6 +46,11 @@ export async function generateMetadata({
     path: `/services/${slug}/`,
     titleAbsolute: true,
   });
+}
+
+/* The light band that follows a given background, so neighbors never match. */
+function nextLight(background: SectionBackground): SectionBackground {
+  return background === "cream" ? "white" : "cream";
 }
 
 export default async function ServicePage({
@@ -93,89 +96,58 @@ export default async function ServicePage({
   }
 
   const { intro, sections } = parseServiceBody(service.body);
+  const models = sections.map(buildSectionModel);
+  const backgrounds = assignSectionBackgrounds(models);
+
+  // Closing bands alternate from wherever the body ends.
+  const firstStepBackground = nextLight(backgrounds.at(-1) ?? "white");
+  const faqBackground = nextLight(firstStepBackground);
+  const relatedBackground =
+    service.faqs.length > 0 ? nextLight(faqBackground) : faqBackground;
+
+  const links = models.map((model) => ({ id: model.id, label: model.heading }));
+  if (service.faqs.length > 0) {
+    links.push({ id: "faq", label: "Frequently Asked Questions" });
+  }
 
   return (
     <main className="flex-1">
       <JsonLd data={jsonLd} />
-      <Section background="cream" className="relative overflow-hidden">
-        <Sunburst
-          opacity={0.1}
-          className="pointer-events-none absolute -top-10 right-0 h-44 w-96"
-        />
-        <Container className="relative">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Services", href: "/services/" },
-              { label: service.title },
-            ]}
-          />
-          <div className="mt-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="text-eyebrow">{service.heroEyebrow}</p>
-              <h1 className="text-h1 mt-3 text-forest">{service.heroHeading}</h1>
-              <p className="text-body mt-6 max-w-xl">{service.summary}</p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button href={siteConfig.scheduleHref}>Schedule a visit</Button>
-                <Button variant="outline" href={siteConfig.quizHubHref}>
-                  Take the sleep screening
-                </Button>
-              </div>
-            </div>
-            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-soft-lg">
-              <Image
-                src={service.image}
-                alt={service.imageAlt}
-                fill
-                priority
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-            </div>
-          </div>
-        </Container>
-      </Section>
 
-      {intro && (
-        <Section background="white">
-          <Container>
-            <div className="prose prose-lg mx-auto max-w-3xl text-center prose-p:text-body prose-p:text-ink/80">
-              <Markdown remarkPlugins={[remarkGfm]}>{intro}</Markdown>
-            </div>
-          </Container>
-        </Section>
-      )}
+      <ServiceHero
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services/" },
+          { label: service.title },
+        ]}
+        eyebrow={service.heroEyebrow}
+        heading={service.heroHeading}
+        summary={service.summary}
+        image={service.image}
+        imageAlt={service.imageAlt}
+      />
+
+      <ServiceIntro intro={intro} links={links} />
 
       <ServiceSections
         slug={service.slug}
-        sections={sections}
+        models={models}
+        backgrounds={backgrounds}
         images={service.sectionImages}
       />
 
-      <TakeTheFirstStep />
+      <ServiceFirstStep background={firstStepBackground} />
 
-      {service.faqs.length > 0 && (
-        <Section background="white">
-          <Container>
-            <div className="mx-auto max-w-3xl">
-              <EyebrowHeading
-                eyebrow="Your Questions Answered"
-                heading="Frequently Asked Questions"
-              />
-              <FAQAccordion
-                className="mt-10"
-                items={service.faqs.map((faq) => ({
-                  question: faq.q,
-                  answer: faq.a,
-                }))}
-              />
-            </div>
-          </Container>
-        </Section>
-      )}
+      <ServiceFAQ
+        background={faqBackground}
+        items={service.faqs.map((faq) => ({
+          question: faq.q,
+          answer: faq.a,
+        }))}
+      />
 
       {related.length > 0 && (
-        <Section background="cream">
+        <Section background={relatedBackground}>
           <Container>
             <RelatedServices services={related} />
           </Container>

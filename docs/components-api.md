@@ -148,7 +148,7 @@ The SVG uses a `0 0 200 100` viewBox, so a two to one width to height ratio keep
 
 ## ServiceCard
 
-Image-first service card with a color reveal: the photo is desaturated on desktop and blooms to color on hover while it scales, the arrow rotates, and the Super Clarendon title rolls letter by letter (word aware, so long names wrap cleanly). Pure CSS, no client JavaScript, motion gated behind motion-safe. Used on the services index and the RelatedServices strip.
+Image-first service card with a color reveal: the photo is desaturated on desktop and blooms to color on hover while it scales, the arrow rotates, and the Super Clarendon title rolls letter by letter (word aware, so long names wrap cleanly). Pure CSS, no client JavaScript, motion gated behind motion-safe. Used on the homepage and the services index. (Service pages use their own RelatedServices cards; see Service page template below.)
 
 Props: `title`, `summary`, `href`, `image`, `imageAlt` (required strings), `number` ("01" corner label, optional), `featured` (boolean, taller lead card), `sizes` (next/image sizes hint), `className`.
 
@@ -164,6 +164,19 @@ import { ServiceCard } from "@/components";
   number="01"
 />
 ```
+
+## Service page template
+
+`app/services/[slug]/page.tsx` composes these service only components. All copy comes from the service MDX, so restyling never touches content, schema, or URLs.
+
+- `ServiceHero`: split hero with breadcrumbs, eyebrow pill, the page's single H1, summary, the schedule and screening buttons, a trust row (Dr. Kacie Culotta, DMD, Diplomate, American Board of Dental Sleep Medicine), and the service photo with an office card.
+- `ServiceIntro`: the intro copy beside an "On this page" card that links to each section id and to `#faq`.
+- `ServiceSections`: one band per H2. `lib/service-layout.ts` reads each section's markdown and picks a layout: `split` (copy beside a sticky photo, with highlight rows, an H3 callout, or a pull quote), `options` (H3 blocks as a card grid with the photo), `steps` (an ordered list as a numbered timeline), or `evidence` (a "research" section with bullet findings as source cards on the forest band; a trailing `([label](url))` becomes the card's citation footer). `assignSectionBackgrounds` alternates cream and white around the forest band.
+- `ServiceFirstStep`: the Take the First Step copy (imported from `home/TakeTheFirstStep`, so wording matches the homepage) on a forest panel.
+- `ServiceFAQ`: sticky heading and contact card beside `FAQAccordion` (numbered cards, first answer open, closed panels inert).
+- `RelatedServices`: image top cards with a stretched title link and a "View all services" link.
+- `ServiceProse`: the markdown renderer for all of the above; bullet lists render as sage check marks (`.asah-checklist` in globals.css).
+- `ServiceIcon`: small inline stroke icon set used by these components (decorative, aria-hidden).
 
 ## QuizCTA
 

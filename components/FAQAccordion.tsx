@@ -10,16 +10,28 @@ export interface FAQAccordionItem {
 export interface FAQAccordionProps {
   items: FAQAccordionItem[];
   className?: string;
+  /** Index of the question shown open on first render. Omit for all closed. */
+  defaultOpenIndex?: number | null;
 }
 
 /*
-  FAQAccordion is an accessible disclosure list. Each question is a real button
-  that toggles its answer panel, with aria-expanded and aria-controls wiring the
-  two together. Native buttons give keyboard support (Enter and Space) for free.
-  One panel is open at a time; clicking an open question closes it.
+  FAQAccordion is an accessible disclosure list, laid out as separate rounded
+  cards. Each question is a real button that toggles its answer panel, with
+  aria-expanded and aria-controls wiring the two together, so Enter and Space
+  work natively and focus stays visible. One panel is open at a time; clicking
+  an open question closes it.
+
+  The panel height animates with the grid rows technique, which needs no
+  measuring. A closed panel is inert, so its text is skipped by keyboard and
+  screen reader focus until it opens. Under reduced motion the global safety
+  net in globals.css removes the transition.
 */
-export function FAQAccordion({ items, className = "" }: FAQAccordionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+export function FAQAccordion({
+  items,
+  className = "",
+  defaultOpenIndex = null,
+}: FAQAccordionProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
   const baseId = useId();
 
   if (items.length === 0) {
@@ -27,16 +39,21 @@ export function FAQAccordion({ items, className = "" }: FAQAccordionProps) {
   }
 
   return (
-    <div
-      className={`divide-y divide-sage/15 overflow-hidden rounded-2xl border border-sage/15 bg-white shadow-soft ${className}`.trim()}
-    >
+    <div className={`flex flex-col gap-3 ${className}`.trim()}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `${baseId}-button-${index}`;
         const panelId = `${baseId}-panel-${index}`;
 
         return (
-          <div key={buttonId} className={isOpen ? "bg-cream/40" : ""}>
+          <div
+            key={buttonId}
+            className={`rounded-2xl border bg-white transition-[border-color,box-shadow] duration-300 ease-out ${
+              isOpen
+                ? "border-sage/30 shadow-soft-lg"
+                : "border-sage/15 shadow-soft hover:border-sage/30"
+            }`}
+          >
             <h3 className="m-0">
               <button
                 type="button"
@@ -44,35 +61,56 @@ export function FAQAccordion({ items, className = "" }: FAQAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="group flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors duration-200 ease-out hover:bg-cream/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sage"
+                className="group flex w-full items-start gap-4 rounded-2xl px-5 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage sm:px-6"
               >
-                <span className="text-body font-semibold text-forest transition-colors duration-200 ease-out group-hover:text-terracotta">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 w-6 shrink-0 font-display text-sm tabular-nums text-sage"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="flex-1 text-[1.0625rem] font-semibold leading-snug text-forest transition-colors duration-200 ease-out group-hover:text-terracotta">
                   {item.question}
                 </span>
-                <svg
+                <span
                   aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  className={`h-5 w-5 flex-shrink-0 text-sage transition-transform duration-200 ease-out ${
-                    isOpen ? "rotate-180" : ""
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors duration-300 ease-out ${
+                    isOpen
+                      ? "bg-forest text-cream"
+                      : "bg-sage/12 text-sage group-hover:bg-sage/20"
                   }`}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
                 >
-                  <path d="M5 7.5 10 12.5 15 7.5" />
-                </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className={`h-4 w-4 transition-transform duration-300 ease-out ${
+                      isOpen ? "rotate-45" : ""
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.25"
+                    strokeLinecap="round"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </span>
               </button>
             </h3>
             <div
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className="px-6 pb-5"
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              }`}
             >
-              <p className="text-body text-ink">{item.answer}</p>
+              <div className="overflow-hidden">
+                <p className="text-body pb-6 pl-15 pr-5 text-ink/75 sm:pl-16 sm:pr-16">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );

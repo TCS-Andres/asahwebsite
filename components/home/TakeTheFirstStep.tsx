@@ -6,16 +6,28 @@ import { Section } from "@/components/Section";
 import { Sunburst } from "@/components/Sunburst";
 import { siteConfig } from "@/lib/site";
 
-interface Step {
+export interface FirstStep {
   title: string;
   body: string;
 }
 
 /*
+  Section copy, shared with the service page variant (ServiceFirstStep) so the
+  wording stays identical wherever the three steps appear.
+*/
+export const firstStepCopy = {
+  eyebrow: "Take the First Step",
+  heading: "A Simple Path to Better Sleep and Airway Health",
+  intro:
+    "Ready to improve your health and start feeling better? Here’s how to begin",
+  cta: "Schedule An Appointment",
+} as const;
+
+/*
   The three step process. The live titles linked to leftover theme demo pages,
   so they are plain text now. One scheduling CTA closes the section.
 */
-const steps: Step[] = [
+export const firstSteps: FirstStep[] = [
   {
     title: "Book A Consultation",
     body: "Schedule your initial airway evaluation with Dr. Culotta. This is where we take the time to understand your unique health challenges and concerns.",
@@ -44,17 +56,14 @@ export function TakeTheFirstStep() {
       <Container className="relative">
         <div className="max-w-3xl">
           <EyebrowHeading
-            eyebrow="Take the First Step"
-            heading="A Simple Path to Better Sleep and Airway Health"
+            eyebrow={firstStepCopy.eyebrow}
+            heading={firstStepCopy.heading}
           />
-          <p className="text-body mt-6 text-ink/75">
-            Ready to improve your health and start feeling better? Here’s how to
-            begin
-          </p>
+          <p className="text-body mt-6 text-ink/75">{firstStepCopy.intro}</p>
         </div>
 
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {steps.map((step, index) => (
+          {firstSteps.map((step, index) => (
             <li key={step.title}>
               <Reveal className="h-full" delayMs={index * 90}>
                 <div className="h-full rounded-3xl bg-white p-8 shadow-soft transition duration-200 ease-out hover:-translate-y-1.5 hover:shadow-soft-lg">
@@ -73,7 +82,7 @@ export function TakeTheFirstStep() {
         </ol>
 
         <div className="mt-12">
-          <Button href={siteConfig.scheduleHref}>Schedule An Appointment</Button>
+          <Button href={siteConfig.scheduleHref}>{firstStepCopy.cta}</Button>
         </div>
       </Container>
     </Section>

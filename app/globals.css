@@ -101,6 +101,48 @@ body {
 }
 
 /*
+  Check mark bullets for service copy. Applied by the ServiceProse wrapper so
+  unordered lists read as a calm sage checklist instead of default dots. The
+  circle and tick are decorative pseudo elements; the list stays a real list.
+  Kept outside any cascade layer so it wins over the typography plugin's prose
+  list styles, which Tailwind emits in the utilities layer.
+*/
+.asah-checklist ul {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.asah-checklist ul > li {
+  position: relative;
+  padding-inline-start: 2.1em;
+}
+
+.asah-checklist ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 9999px;
+  background-color: rgb(94 132 114 / 0.14);
+}
+
+.asah-checklist ul > li::after {
+  content: "";
+  position: absolute;
+  left: 0.35em;
+  top: 0.55em;
+  width: 0.65em;
+  height: 0.65em;
+  background-color: var(--color-sage);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/*
   Scroll reveal, driven by the Reveal client component. The hidden and transition
   styles live only inside the no-preference media query, so anyone who prefers
   reduced motion, and anyone with JavaScript disabled, sees the content in place
